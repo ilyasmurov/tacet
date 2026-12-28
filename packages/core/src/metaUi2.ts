@@ -165,7 +165,7 @@ export const UI_META_2: Record<string, IconMeta> = {
   // ── calendar and time ──
   "calendar": {
     use: "Date, schedule, a calendar view.",
-    avoid: "For a moment in time use `clock`; for a meeting with a time use `calendar-clock`.",
+    avoid: "For a moment in time use `clock`; for a meeting with a time use `calendar-clock`; for a payment that repeats use `subscription`.",
     synonyms: ["calendar", "date", "schedule", "календарь", "дата", "расписание"],
     related: ["calendar-clock", "clock", "ticket"],
   },
@@ -369,9 +369,10 @@ export const UI_META_2: Record<string, IconMeta> = {
     related: ["db-dump", "server", "hard-drive"],
   },
   "db-dump": {
-    use: "Database dump or backup.",
-    synonyms: ["dump", "backup", "snapshot", "дамп", "бэкап", "резервная копия"],
-    related: ["database", "download", "archive"],
+    use: "Database dump, taking the data out.",
+    avoid: "For a backup you can return to use `db-restore`.",
+    synonyms: ["dump", "database export", "snapshot", "дамп", "выгрузка базы", "снимок базы"],
+    related: ["database", "db-restore", "download", "archive"],
   },
   "cloud": {
     use: "Cloud service, remote storage.",
@@ -510,8 +511,9 @@ export const UI_META_2: Record<string, IconMeta> = {
   },
   "sparkles": {
     use: "AI feature, magic, an automatic improvement.",
+    avoid: "To mark a thing as AI — a service, a subscription, a model — use `ai`.",
     synonyms: ["ai", "magic", "auto", "enhance", "ии", "магия", "автоматически"],
-    related: ["bot", "ai-extract", "lightbulb"],
+    related: ["ai", "bot", "ai-extract", "lightbulb"],
   },
   "bot": {
     use: "Bot, an agent, an automatic participant.",

@@ -235,7 +235,7 @@ export const UI_META_3: Record<string, IconMeta> = {
   // ── money and player ──
   "credit-card": {
     use: "Card payment, a saved card, checkout.",
-    avoid: "For a balance or an account use `wallet`; for a price use `dollar-sign`.",
+    avoid: "For a balance or an account use `wallet`; for a price use `dollar-sign`; for a payment that repeats use `subscription`.",
     synonyms: ["card", "credit card", "payment", "checkout", "карта", "оплата картой", "банковская карта"],
     related: ["wallet", "dollar-sign", "ticket"],
   },
@@ -336,5 +336,25 @@ export const UI_META_3: Record<string, IconMeta> = {
     avoid: "To resume later use `pause`; for an empty checkbox use `square`; for a forbidden action use `octagon-x`.",
     synonyms: ["stop", "halt", "abort", "stop generating", "стоп", "остановить", "прервать", "остановить генерацию"],
     related: ["pause", "play", "octagon-x", "loading"],
+  },
+
+  // ── subscriptions and backups (TACET-74) ──
+  "ai": {
+    use: "Something that is AI by nature: a subscription to a model, an AI service, an AI badge.",
+    avoid: "For an action AI performs use `sparkles`; for an agent or an assistant use `bot`; for pulling structure out of content use `ai-extract`.",
+    synonyms: ["ai", "ai service", "ai subscription", "llm", "model", "ии", "нейросеть", "подписка на ии", "модель"],
+    related: ["sparkles", "bot", "ai-extract", "subscription"],
+  },
+  "subscription": {
+    use: "Payment that repeats: a subscription, a plan with auto-renewal.",
+    avoid: "For a date use `calendar`; for a one-off card payment use `credit-card`; for reloading use `refresh`; for repeat playback use `repeat`.",
+    synonyms: ["subscription", "recurring payment", "renewal", "plan", "подписка", "регулярный платёж", "продление", "тариф"],
+    related: ["calendar", "credit-card", "wallet", "refresh"],
+  },
+  "db-restore": {
+    use: "Backup: a copy of the data you can return to, restoring from it.",
+    avoid: "For taking data out use `db-dump`; for something put out of sight use `archive`; for a previous version of a document use `history`.",
+    synonyms: ["backup", "restore", "recovery", "резервная копия", "бэкап", "восстановление", "откат базы"],
+    related: ["db-dump", "database", "history", "archive"],
   },
 };
