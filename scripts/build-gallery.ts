@@ -148,7 +148,7 @@ function render(){
   let shown=0;
   for(const group of GROUPS){
     // Search covers names and synonyms alike: "delete" finds trash, "success"
-    // finds check-circle. Without it a set of 320 glyphs cannot be combed.
+    // finds check-circle. Without it a set of this size cannot be combed.
     const list=group.names.filter(n=>{
       if(n.includes(query)) return true;
       const meta=META[n];
