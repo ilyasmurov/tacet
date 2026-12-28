@@ -514,6 +514,18 @@ export const ICONS = {
     // with their corner radius, so the pair reads as one transport.
     "stop": [rc(6.75, 6.75, 10.5, 10.5, 1.3, null, { activeFill: true })],
 
+    // ── subscriptions and backups (TACET-74) ──
+    // Letters rather than a metaphor: "AI" is read at 14px, where a brain or a
+    // chip turns into a blot. The frame is a square, not a wide badge, so the
+    // glyph stands as tall as its neighbours in a column.
+    "ai": [rc(3, 3, 18, 18, 4, [[13, 8], [62, 8]]), p("M7.19 15.7L10.3 8.3L13.41 15.7", null, { accent: true }), p("M8.31 13.26h3.98", null, { accent: true }), p("M16.71 8.3v7.4", null, { accent: true })],
+    // The calendar's own frame without the header line: the renewal loop needs
+    // that room to stay legible at 16px.
+    "subscription": [rc(3, 5, 18, 16, 2, [[12, 9], [62, 9]]), p("M8 3v4M16 3v4"), p("M15.31 11.7A3.8 3.8 0 1 0 15.65 14.59", [[46, 14]], { accent: true }), p("M15.88 9.34v2.74h-2.74", null, { accent: true })],
+    // The pair of `db-dump`: same cylinder, the arrow turns back instead of
+    // pointing down — a copy you can return to, not data being taken out.
+    "db-restore": [p("M4.5 5.5c0-1.4 3.4-2.5 7.5-2.5s7.5 1.1 7.5 2.5-3.4 2.5-7.5 2.5-7.5-1.1-7.5-2.5z", [[14, 9], [60, 9]]), p("M4.5 5.5v6c0 1 1.8 1.9 4.7 2.3", [[46, 13]]), p("M4.5 11.5v6c0 1.1 2 2.1 5.4 2.4", [[46, 13]]), p("M19.5 5.5v4.6"), p("M13.89 15.3A3.8 3.8 0 1 1 13.55 18.19", [[46, 14]], { accent: true }), p("M13.32 12.94v2.74h2.74", null, { accent: true })],
+
     "translate": [p("M3.5 6h9", [[50, 14]]), p("M8 4v2"), p("M10.5 6c0 4.5-2.5 7.5-6 9.5", [[42, 14]]), p("M5.5 11c1.2 2.2 3 3.8 5.5 4.8"), p("M13.7 20.5L16.53 11.59C16.68 11.12 17.32 11.12 17.47 11.59L20.3 20.5", null, { accent: true }), p("M14.99 17.14H19.01", null, { accent: true })],
 
     // ── digits (TACET-28) ──
@@ -663,6 +675,9 @@ export const ANIM: Record<string, AnimCfg> = {
     "octagon-x": { mode: "draw" },
     clapperboard: { mode: "draw", stagger: 140 },
     stop: { mode: "pop" },
+    ai: { mode: "draw", stagger: 120 },
+    subscription: { mode: "draw", stagger: 120 },
+    "db-restore": { mode: "draw", stagger: 120 },
 };
 
 export type IconName = keyof typeof ICONS;
