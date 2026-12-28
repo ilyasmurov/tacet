@@ -1,0 +1,33 @@
+# Build, types and tests on every pull request — the same checks publish.yml
+# runs before a release, only earlier: a broken glyph should stop at the review,
+# not at the tag.
+
+name: ci
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Build first: the wrappers import tacet-core by its package name, and it
+      # resolves to dist.
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
